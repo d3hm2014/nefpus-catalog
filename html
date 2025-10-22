@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NEFPUS | Professional Uniform Catalog</title>
+  <meta name="description" content="NEFPUS — Professional Workwear Solutions for Every Industry" />
+  <!-- Tailwind CDN (works on GitHub Pages) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Print-friendly A4 layout */
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      header, #filters, #hero { display: none !important; }
+      .product-card { break-inside: avoid; }
+      body { color: #000; }
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-800">
+  <!--
+    === How to use this on GitHub Pages ===
+    1) Create a new repo on GitHub named `nefpus-catalog` (or any name).
+    2) Add this file as `index.html` to the repo root.
+    3) (Optional) Create a folder `assets/` and upload your product images there.
+    4) Commit & push. Go to Settings → Pages → Deploy from `main` branch / root.
+    5) Your catalog will be live at https://<your-user>.github.io/<repo-name>/
+
+    === Customize ===
+    - Replace placeholders for logo (see header below) with your PNG/SVG file path in /assets.
+    - Update the products array at the bottom with real product data & image paths.
+    - Codes follow NP-### (e.g., NP-001). No third-party brand names or agencies are mentioned anywhere.
+  -->
+
+  <!-- Header / Navbar -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="h-16 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <!-- Replace the placeholder circle with your logo image: <img src="assets/nefpus-logo.png" class="h-9" alt="NEFPUS"/> -->
+          <div class="h-9 w-9 rounded-full bg-slate-900"></div>
+          <div class="leading-tight">
+            <div class="font-semibold text-slate-900 text-lg tracking-tight">NEFPUS</div>
+            <div class="text-[12px] text-slate-500">National Establishment for Professional Uniform Supply</div>
+          </div>
+        </div>
+        <nav class="hidden md:flex items-center gap-6 text-sm">
+          <a href="#about" class="hover:text-slate-900 text-slate-600">About</a>
+          <a href="#products" class="hover:text-slate-900 text-slate-600">Catalog</a>
+          <a href="#contact" class="hover:text-slate-900 text-slate-600">Contact</a>
+          <button id="printBtn" class="px-3 py-1.5 rounded-xl border border-slate-300 hover:bg-slate-50">Download PDF</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="hero" class="bg-gradient-to-b from-slate-50 to-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <h1 class="text-3xl md:text-4xl font-bold text-slate-900">Professional Workwear Solutions for Every Industry</h1>
+          <p class="mt-4 text-slate-600">We supply and manufacture high‑quality professional uniforms for hospitals, schools, factories, and diverse sectors across Saudi Arabia — with reliable delivery and consistent quality.</p>
+          <div class="mt-6 flex gap-3">
+            <a href="#products" class="px-4 py-2 rounded-xl bg-slate-900 text-white">Browse Catalog</a>
+            <a href="#contact" class="px-4 py-2 rounded-xl border border-slate-300">Contact Sales</a>
+          </div>
+        </div>
+        <div class="relative">
+          <div class="aspect-[4/3] w-full rounded-2xl border border-slate-200 bg-white shadow-sm"></div>
+          <p class="sr-only">Hero illustration placeholder.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid md:grid-cols-3 gap-10 items-start">
+        <div class="md:col-span-2">
+          <h2 class="text-2xl font-semibold text-slate-900">About NEFPUS</h2>
+          <p class="mt-4 text-slate-700">NEFPUS specializes in the supply and customization of professional uniforms with a focus on durability, comfort, and brand consistency. Our operations are based in Riyadh, serving clients nationwide with tailored solutions, private labeling, and annual supply contracts.</p>
+          <ul class="mt-4 list-disc list-inside text-slate-700">
+            <li>Manufacturing &amp; Supply</li>
+            <li>Custom Design &amp; Embroidery</li>
+            <li>Logistics &amp; On‑time Delivery</li>
+            <li>Multi‑sector coverage: Medical, Education, Industrial, Hospitality</li>
+          </ul>
+        </div>
+        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50">
+          <h3 class="font-medium text-slate-900">Highlights</h3>
+          <ul class="mt-3 space-y-2 text-slate-700 text-sm">
+            <li>• Consistent sizing &amp; labeling (NP‑###)</li>
+            <li>• Identity‑aligned color palette (blue/grey)</li>
+            <li>• Print‑ready layout &amp; PDF export</li>
+            <li>• No third‑party marks or agencies mentioned</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filters -->
+  <section id="filters" class="py-2 border-y border-slate-200 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row gap-3 items-center justify-between py-4">
+      <div class="flex flex-wrap gap-2 text-sm">
+        <button data-filter="all" class="filter-btn px-3 py-1.5 rounded-full border border-slate-300">All</button>
+        <button data-filter="Workwear" class="filter-btn px-3 py-1.5 rounded-full border border-slate-300">Workwear</button>
+        <button data-filter="Coverall" class="filter-btn px-3 py-1.5 rounded-full border border-slate-300">Coveralls</button>
+        <button data-filter="Suit" class="filter-btn px-3 py-1.5 rounded-full border border-slate-300">Suits</button>
+      </div>
+      <div class="flex gap-2 items-center">
+        <input id="searchBox" type="search" placeholder="Search by code, name, or fabric…" class="w-64 px-3 py-2 rounded-xl border border-slate-300" />
+        <select id="sortSelect" class="px-3 py-2 rounded-xl border border-slate-300">
+          <option value="code-asc">Code ↑</option>
+          <option value="code-desc">Code ↓</option>
+          <option value="name-asc">Name A→Z</option>
+          <option value="name-desc">Name Z→A</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog Grid -->
+  <section id="products" class="py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div id="grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div id="emptyState" class="hidden text-center text-slate-500 mt-10">No items match your filters.</div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="border-t border-slate-200 bg-slate-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <h3 class="text-xl font-semibold text-slate-900">Contact</h3>
+          <p class="mt-3 text-slate-700">Riyadh, Saudi Arabia<br/>+966 590992632<br/><a class="underline" href="mailto:info@nefpus.com">info@nefpus.com</a></p>
+        </div>
+        <div class="text-sm text-slate-600">
+          <p>© <span id="year"></span> NEFPUS — National Establishment for Professional Uniform Supply.</p>
+          <p class="mt-1">All products are presented under NEFPUS identity. No third‑party brands or agencies are referenced.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Print / Save to PDF (works nicely with the print CSS)
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+    // === Product Data ===
+    // Replace the items below with your real catalog products & image paths under /assets
+    const products = [
+      // Workwear examples
+      { code: 'NP-001', name: 'Workwear Set A', category: 'Workwear', fabric: '65/35 PolyCotton, Twill', sizes: 'S–3XL', color: 'Navy', image: 'assets/workwear-001.jpg', desc: 'Durable two‑piece set for industrial environments.' },
+      { code: 'NP-002', name: 'Workwear Set B', category: 'Workwear', fabric: '65/35 PolyCotton, Twill', sizes: 'S–3XL', color: 'Grey', image: 'assets/workwear-002.jpg', desc: 'Breathable fabric with reinforced seams.' },
+      { code: 'NP-003', name: 'Workwear Jacket', category: 'Workwear', fabric: 'PolyCotton', sizes: 'S–3XL', color: 'Navy', image: 'assets/workwear-003.jpg', desc: 'Lightweight jacket with multiple utility pockets.' },
+      // Coveralls examples
+      { code: 'NP-011', name: 'Coverall Classic', category: 'Coverall', fabric: '65/35 PolyCotton, Twill', sizes: 'S–3XL', color: 'Navy', image: 'assets/coverall-011.jpg', desc: 'One‑piece coverall for general maintenance.' },
+      { code: 'NP-012', name: 'Coverall Reflective', category: 'Coverall', fabric: 'PolyCotton', sizes: 'S–3XL', color: 'Navy/Grey', image: 'assets/coverall-012.jpg', desc: 'Reflective tape for safety and visibility.' },
+      // Suits examples
+      { code: 'NP-021', name: 'Lab Suit', category: 'Suit', fabric: 'Poly/Cotton Blend', sizes: 'S–3XL', color: 'White', image: 'assets/suit-021.jpg', desc: 'Clean, professional look for labs and clinics.' },
+      { code: 'NP-022', name: 'Chef Suit', category: 'Suit', fabric: 'PolyCotton', sizes: 'S–3XL', color: 'White/Black', image: 'assets/suit-022.jpg', desc: 'Heat‑resistant fabric with practical pockets.' }
+    ];
+
+    const grid = document.getElementById('grid');
+    const emptyState = document.getElementById('emptyState');
+    const searchBox = document.getElementById('searchBox');
+    const sortSelect = document.getElementById('sortSelect');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+
+    let currentFilter = 'all';
+    let currentQuery = '';
+
+    filterBtns.forEach(btn => btn.addEventListener('click', () => {
+      currentFilter = btn.dataset.filter;
+      render();
+    }));
+
+    searchBox.addEventListener('input', (e) => {
+      currentQuery = e.target.value.trim().toLowerCase();
+      render();
+    });
+
+    sortSelect.addEventListener('change', render);
+
+    function render() {
+      let data = products.slice();
+
+      // Filter by category
+      if (currentFilter !== 'all') {
+        data = data.filter(p => p.category === currentFilter);
+      }
+
+      // Search by code/name/fabric
+      if (currentQuery) {
+        data = data.filter(p => (
+          p.code.toLowerCase().includes(currentQuery) ||
+          p.name.toLowerCase().includes(currentQuery) ||
+          (p.fabric && p.fabric.toLowerCase().includes(currentQuery))
+        ));
+      }
+
+      // Sort
+      const sort = sortSelect.value;
+      data.sort((a, b) => {
+        if (sort === 'code-asc') return a.code.localeCompare(b.code, undefined, { numeric: true });
+        if (sort === 'code-desc') return b.code.localeCompare(a.code, undefined, { numeric: true });
+        if (sort === 'name-asc') return a.name.localeCompare(b.name);
+        if (sort === 'name-desc') return b.name.localeCompare(a.name);
+        return 0;
+      });
+
+      // Render
+      grid.innerHTML = '';
+      if (!data.length) { emptyState.classList.remove('hidden'); return; }
+      emptyState.classList.add('hidden');
+
+      data.forEach(p => {
+        const card = document.createElement('article');
+        card.className = 'product-card rounded-2xl border border-slate-200 overflow-hidden bg-white shadow-sm hover:shadow-md transition-shadow';
+        card.innerHTML = `
+          <div class="aspect-[4/3] bg-white border-b border-slate-200 overflow-hidden">
+            <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" onerror="this.src='https://dummyimage.com/800x600/e2e8f0/475569&text=Product+Image';" />
+          </div>
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-semibold text-slate-900">${p.name}</h3>
+              <span class="text-xs px-2 py-1 rounded-full bg-slate-100 border border-slate-200">${p.category}</span>
+            </div>
+            <p class="mt-1 text-slate-600 text-sm">${p.desc || ''}</p>
+            <div class="mt-3 grid grid-cols-3 gap-2 text-xs text-slate-600">
+              <div><span class="block text-slate-400">Code</span><span class="font-medium">${p.code}</span></div>
+              <div><span class="block text-slate-400">Fabric</span><span>${p.fabric || '-'}</span></div>
+              <div><span class="block text-slate-400">Sizes</span><span>${p.sizes || '-'}</span></div>
+            </div>
+          </div>`;
+        grid.appendChild(card);
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>
